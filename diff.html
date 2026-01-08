@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Portfólio | Desenvolvedor Iniciante</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Orbitron&family=Pacifico&family=Creepster&display=swap" rel="stylesheet">
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Roboto', Arial, Helvetica, sans-serif;background-color:#111;color:white;min-height:100vh;overflow-x:hidden;transition: color 0.3s, font-size 0.3s;}
+a{color:inherit;text-decoration:none;}
+
+/* VIDEO DE FUNDO */
+video#videoFundo{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:none;transition:opacity 0.5s;}
+.overlay{background:rgba(0,0,0,0.65);min-height:100vh;padding:30px;transition: background 0.3s;}
+
+/* CONTAINER */
+.container{max-width:1000px;margin:auto;text-align:center;}
+h1{font-size:3em;cursor:pointer;transition: transform 0.3s;}
+h1:hover{transform:scale(1.05);}
+.subtitle{opacity:0.85;margin-bottom:25px;font-size:1.2em;}
+.intro{font-size:1.3em;margin-bottom:20px;min-height:50px;transition:opacity 0.5s;}
+
+/* MENU */
+.menu{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:30px;}
+.menu button{background:transparent;border:1px solid rgba(255,255,255,0.3);color:inherit;padding:10px 16px;border-radius:6px;cursor:pointer;transition:background 0.3s, transform 0.2s;}
+.menu button:hover,.menu button.active{background: rgba(255,255,255,0.15);transform:scale(1.05);}
+
+/* ABAS */
+.tab{display:none;text-align:left;opacity:0;transition:opacity 0.3s;}
+.tab.active{display:block;opacity:1;}
+
+/* CARTÕES */
+.card{background: rgba(255,255,255,0.1);padding:20px;border-radius:8px;margin-bottom:20px;position:relative;transition: background 0.3s;}
+.card:hover{background: rgba(255,255,255,0.15);}
+
+/* BADGES */
+.badge{display:inline-block;padding:5px 10px;background:rgba(255,255,255,0.15);border-radius:20px;margin:5px;font-size:14px;}
+
+/* INPUTS */
+input[type="file"],input[type="text"],input[type="password"],textarea{margin-top:10px;padding:8px;border-radius:5px;border:none;outline:none;width:100%;background: rgba(255,255,255,0.1);color:white;transition:background 0.3s;}
+input:focus,textarea:focus{background: rgba(255,255,255,0.2);}
+
+/* BOTOES */
+button.action-btn{margin-top:5px;padding:8px 12px;border:none;border-radius:6px;cursor:pointer;background: rgba(255,255,255,0.15);color:white;transition:background 0.3s;}
+button.action-btn:hover{background: rgba(255,255,255,0.25);}
+
+/* POSTS */
+.post-card{background: rgba(255,255,255,0.15);padding:15px;border-radius:8px;margin-bottom:15px;position:relative;transition: background 0.3s;}
+.post-card:hover{background: rgba(255,255,255,0.25);}
+.post-menu{position:absolute;top:10px;right:10px;cursor:pointer;font-weight:bold;}
+
+/* RESPONSIVO */
+@media(max-width:600px){h1{font-size:2em;}.intro{font-size:1.1em;}}
+</style>
+</head>
+<body>
+
+<video id="videoFundo" autoplay muted loop playsinline></video>
+
+<div class="overlay">
+<main class="container">
+
+<h1 onclick="easterEgg()">Meu Primeiro Site</h1>
+<p class="subtitle">Eu ainda estou aprendendo, mas este é meu primeiro site.</p>
+<div class="intro" id="introText"></div>
+
+<nav class="menu">
+    <button class="active" onclick="abrirAba('inicio', this)">Início</button>
+    <button onclick="abrirAba('projetos', this)">Projetos</button>
+    <button onclick="abrirAba('painel', this)">Painel</button>
+    <button onclick="abrirAba('sobre', this)">Sobre</button>
+    <button onclick="abrirAba('contato', this)">Contato</button>
+</nav>
+
+<!-- INÍCIO -->
+<section id="inicio" class="tab active">
+    <div class="card">
+        <h2>Bem-vindo</h2>
+        <p id="inicioText">Este site foi criado do zero para mostrar minhas habilidades em HTML, CSS e JavaScript com interatividade.</p>
+        <button class="action-btn" id="editarInicioBtn" onclick="editarAba('inicio')" style="display:none;">Editar</button>
+    </div>
+    <div id="inicioPosts"></div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos" class="tab">
+    <div class="card">
+        <h2>Projeto Destaque</h2>
+        <p><strong>Site Personalizável Interativo</strong></p>
+        <span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span>
+    </div>
+
+    <div class="card">
+        <button class="action-btn" onclick="abrirCriarPost()">➕ Criar Post</button>
+        <div id="criarPost" style="display:none; margin-top:10px;">
+            <textarea id="postTexto" placeholder="Escreva algo..." rows="3"></textarea>
+            <input type="file" id="postImagem" accept="image/*">
+            <input type="file" id="postVideo" accept="video/*">
+            <button class="action-btn" onclick="adicionarPost()">Publicar</button>
+        </div>
+    </div>
+
+    <div id="postsContainer"></div>
+</section>
+
+<!-- PAINEL -->
+<section id="painel" class="tab">
+    <div class="card" id="loginCard">
+        <h2>Login do Painel</h2>
+        <p>Somente usuários autorizados podem alterar o site.</p>
+        <input type="text" id="username" placeholder="Usuário"><br>
+        <input type="password" id="password" placeholder="Senha"><br>
+        <button class="action-btn" onclick="login()">Entrar</button>
+        <p id="loginMsg" style="color:red; margin-top:10px;"></p>
+    </div>
+
+    <div id="painelContent" class="card" style="display:none;">
+        <h2>Painel do Desenvolvedor</h2>
+        <p><strong>Personalizar Fundo</strong></p>
+        <p>Escolha uma imagem:</p>
+        <input type="file" accept="image/*" onchange="trocarImagem(event)">
+        <p style="margin-top:10px;">Ou escolha um vídeo:</p>
+        <input type="file" accept="video/*" onchange="trocarVideo(event)">
+
+        <hr>
+        <p><strong>Temas e Fontes</strong></p>
+        <button onclick="temaPadrao()">Padrão</button>
+        <button onclick="temaHalloween()">Halloween 🎃</button>
+        <button onclick="temaNatal()">Natal 🎄</button>
+        <button onclick="temaCyber()">Cyber 💻</button>
+        <p style="margin-top:10px;">Fonte:</p>
+        <button onclick="mudarFonte('Roboto')">Roboto</button>
+        <button onclick="mudarFonte('Pacifico')">Pacifico</button>
+        <button onclick="mudarFonte('Orbitron')">Orbitron</button>
+        <button onclick="mudarFonte('Creepster')">Creepster</button>
+
+        <hr>
+        <p><strong>Cor do Texto</strong></p>
+        <button onclick="corTexto('white')">Branco</button>
+        <button onclick="corTexto('black')">Preto</button>
+        <button onclick="corTexto('yellow')">Amarelo</button>
+        <button onclick="corTexto('cyan')">Ciano</button>
+        <button onclick="ativarRainbow()">🌈 Rainbow</button>
+
+        <hr>
+        <p><strong>Acessibilidade</strong></p>
+        <button onclick="toggleFonte()">Fonte Grande</button>
+
+        <hr>
+        <button onclick="salvarAlteracoes()">💾 Salvar Alterações</button>
+
+        <hr>
+        <p><strong>Segurança</strong></p>
+        <p>Alterar usuário e senha (máx: usuário 15 chars, senha 8 chars)</p>
+        <input type="text" id="novoUsuario" placeholder="Novo usuário" maxlength="15">
+        <input type="password" id="novaSenha" placeholder="Nova senha" maxlength="8">
+        <button class="action-btn" onclick="alterarLogin()">Alterar</button>
+        <p id="segurancaMsg" style="color:yellow; margin-top:5px;"></p>
+    </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="tab">
+    <div class="card" id="sobreContent">
+        <h2>Sobre mim</h2>
+        <p id="sobreText">Eu gosto de programar e já fiz projetos em <strong>Lua</strong>. Atualmente estou aprendendo <strong>HTML do zero</strong> e criando projetos interativos.</p>
+        <button class="action-btn" onclick="editarAba('sobre')">Editar</button>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="tab">
+    <div class="card" id="contatoContent">
+        <h2>Contato</h2>
+        <p id="contatoText">Email: Embreve</p>
+        <p>GitHub: <a href="https://github.com/seuusuario" target="_blank">github.com/seuusuario</a></p>
+        <p>LinkedIn: <a href="https://linkedin.com/in/seuusuario" target="_blank">linkedin.com/in/seuusuario</a></p>
+        <button class="action-btn" onclick="editarAba('contato')">Editar</button>
+    </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// === VARIÁVEIS GLOBAIS ===
+const video=document.getElementById("videoFundo");
+let fonteGrande=false;
+let rainbowInterval=null;
+let fonteAtual='Roboto';
+let logado=false;
+let usuario=localStorage.getItem('adminUser')||'ADM';
+let senha=localStorage.getItem('adminPass')||'1234';
+let loginTimestamp=localStorage.getItem('loginTime');
+
+// === LOGIN PERSISTENTE 7 DIAS ===
+if(loginTimestamp && (Date.now()-loginTimestamp)<7*24*60*60*1000){
+    logado=true;
+    document.getElementById('loginCard').style.display='none';
+    document.getElementById('painelContent').style.display='block';
+    document.getElementById('editarInicioBtn').style.display='inline-block';
+}
+
+// === INTRO TYPING ===
+const introText=document.getElementById('introText');
+const introMessage="Bem-vindo ao meu Primeiro site  — Eu criei este site apenas para aprender.";
+let idx=0;
+function typeIntro(){ if(idx<introMessage.length){ introText.innerHTML+=introMessage.charAt(idx); idx++; setTimeout(typeIntro,50); }}
+typeIntro();
+
+// === ABAS ===
+function abrirAba(id,btn){
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    btn.classList.add("active");
+}
+
+// === LOGIN ===
+function login(){
+    const user=document.getElementById('username').value;
+    const pass=document.getElementById('password').value;
+    const msg=document.getElementById('loginMsg');
+    if(user===usuario && pass===senha){
+        logado=true;
+        document.getElementById('loginCard').style.display='none';
+        document.getElementById('painelContent').style.display='block';
+        document.getElementById('editarInicioBtn').style.display='inline-block';
+        msg.textContent='';
+        localStorage.setItem('loginTime',Date.now());
+    }else{ msg.textContent="Usuário ou senha incorretos!";}
+}
+
+// === FUNDO ===
+function trocarImagem(event){if(!logado)return alert("Faça login.");const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{document.body.style.backgroundImage=`url('${e.target.result}')`;video.style.display="none";video.src="";localStorage.setItem('bgImage',e.target.result);localStorage.removeItem('bgVideo');};reader.readAsDataURL(file);}
+function trocarVideo(event){if(!logado)return alert("Faça login.");const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{video.src=e.target.result;video.style.display="block";document.body.style.backgroundImage="none";localStorage.setItem('bgVideo',e.target.result);localStorage.removeItem('bgImage');};reader.readAsDataURL(file);}
+
+// === POSTS ===
+function abrirCriarPost(){if(!logado)return alert("Faça login");document.getElementById('criarPost').style.display='block';}
+function adicionarPost(){if(!logado)return alert("Faça login");const texto=document.getElementById('postTexto').value;const imgFile=document.getElementById('postImagem').files[0];const videoFile=document.getElementById('postVideo').files[0];const post={texto:texto||'', img:'', video:''};if(imgFile){const reader=new FileReader();reader.onload=e=>{post.img=e.target.result;salvarPost(post);};reader.readAsDataURL(imgFile);return;}if(videoFile){const reader=new FileReader();reader.onload=e=>{post.video=e.target.result;salvarPost(post);};reader.readAsDataURL(videoFile);return;}salvarPost(post);}
+function salvarPost(post){let posts=JSON.parse(localStorage.getItem('posts')||'[]');posts.unshift(post);localStorage.setItem('posts',JSON.stringify(posts));renderPosts();document.getElementById('postTexto').value='';document.getElementById('postImagem').value='';document.getElementById('postVideo').value='';}
+function renderPosts(){const posts=JSON.parse(localStorage.getItem('posts')||'[]');const inicioContainer=document.getElementById('inicioPosts');const projetosContainer=document.getElementById('postsContainer');inicioContainer.innerHTML='';projetosContainer.innerHTML='';posts.forEach((p,i)=>{const card=document.createElement('div');card.className='post-card';card.id=`post-${i}`;card.innerHTML=`<span class="post-menu" onclick="abrirMenu(${i})">...</span>`;if(p.texto) card.innerHTML+=`<p>${p.texto}</p>`;if(p.img) card.innerHTML+=`<img src="${p.img}" style="max-width:100%">`;if(p.video) card.innerHTML+=`<video src="${p.video}" controls style="max-width:100%"></video>`;inicioContainer.appendChild(card.cloneNode(true));projetosContainer.appendChild(card);});}
+function abrirMenu(index){if(!logado)return alert("Faça login");const opc=prompt("Escolha: 1-Editar 2-Apagar");let posts=JSON.parse(localStorage.getItem('posts')||'[]');if(opc==='1'){const novo=prompt("Edite o texto:",posts[index].texto);if(novo!==null){posts[index].texto=novo;localStorage.setItem('posts',JSON.stringify(posts));renderPosts();}}else if(opc==='2'){if(confirm("Deseja apagar?")){posts.splice(index,1);localStorage.setItem('posts',JSON.stringify(posts));renderPosts();}}}
+
+// === EDIÇÃO ABAS ===
+function editarAba(id){if(!logado)return alert("Faça login");const aba=document.getElementById(id+'Text');if(!aba)return;const novo=prompt("Edite o conteúdo:",aba.innerHTML);if(novo!==null){aba.innerHTML=novo;localStorage.setItem(id+'Text',novo);}}
+
+// === LOGIN/SEGURANÇA ===
+function alterarLogin(){if(!logado)return alert("Faça login");const novoUser=document.getElementById('novoUsuario').value.trim();const novaPass=document.getElementById('novaSenha').value.trim();const msg=document.getElementById('segurancaMsg');if(!novoUser||!novaPass){msg.textContent="Preencha ambos os campos!";return;}if(novoUser.length>15){msg.textContent="Usuário máximo 15 chars!";return;}if(novaPass.length>8){msg.textContent="Senha máximo 8 chars!";return;}usuario=novoUser;senha=novaPass;localStorage.setItem('adminUser',usuario);localStorage.setItem('adminPass',senha);msg.textContent="Usuário e senha alterados!";document.getElementById('novoUsuario').value='';document.getElementById('novaSenha').value='';}
+
+// === FONTES, CORES, TEMAS ===
+function mudarFonte(f){document.body.style.fontFamily=f;fonteAtual=f;}
+function corTexto(c){document.body.style.color=c;}
+function toggleFonte(){fonteGrande=!fonteGrande;document.body.style.fontSize=fonteGrande?'1.5em':'1em';}
+function ativarRainbow(){if(rainbowInterval)clearInterval(rainbowInterval);const colors=['red','orange','yellow','green','cyan','blue','violet'];let i=0;rainbowInterval=setInterval(()=>{document.body.style.color=colors[i];i=(i+1)%colors.length;},300);}
+function temaPadrao(){document.body.style.backgroundColor='#111';document.body.style.color='white';}
+function temaHalloween(){document.body.style.backgroundColor='#330000';document.body.style.color='orange';}
+function temaNatal(){document.body.style.backgroundColor='#003300';document.body.style.color='red';}
+function temaCyber(){document.body.style.backgroundColor='#001133';document.body.style.color='cyan';}
+
+// === EASTER EGG ===
+function easterEgg(){alert("🎉 Parabéns! Você encontrou o easter egg!");}
+
+// === CARREGAR POSTS/EDITADOS LOCALSTORAGE ===
+window.onload=function(){
+    renderPosts();
+    ['inicio','sobre','contato'].forEach(id=>{const val=localStorage.getItem(id+'Text');if(val) document.getElementById(id+'Text').innerHTML=val;});
+    const bgI=localStorage.getItem('bgImage');const bgV=localStorage.getItem('bgVideo');if(bgI) document.body.style.backgroundImage=`url('${bgI}')`;else if(bgV){video.src=bgV;video.style.display='block';}
+}
+</script>
+
+</body>
+</html>
